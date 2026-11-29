@@ -12,12 +12,13 @@ ORCID: 0000-0003-0807-0217
 
 3. Professional Service
 Conference Reviewer
-NeurIPS 2026, ICML 2026 (Gold Reviewer — top tier), AAAI 2027, KDD 2026, MICCAI 2026, ICASSP 2026, NLDL 2027, ACM ICAIF 2026 (7th International Conference on AI in Finance), 2026 IEEE 2nd International Conference on Quantum Artificial Intelligence (QAI)
+NeurIPS 2026, ICML 2026 (Gold Reviewer — top tier) & 2027, AAAI 2027, KDD 2026, MICCAI 2026, ICASSP 2026–2027, NLDL 2027, ACM ICAIF 2026 (7th International Conference on AI in Finance), 2026 IEEE 2nd International Conference on Quantum Artificial Intelligence (QAI)
 
 Program Committee
 QNRL Workshop @ IEEE WCCI 2026
+Special track "Quantum AI for Healthcare" @ IEEE CBMS 2027
 
-Journal Reviewer (2025–present) — 46 journals
+Journal Reviewer (2025–present) — 49 journals
 Oxford University Press National Science Review (NSR)
 Oxford University Press Digital Scholarship in the Humanities (DSH)
 IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
@@ -33,6 +34,7 @@ IEEE Transactions on Cognitive and Developmental Systems (TCDS)
 IEEE Transactions on Emerging Topics in Computational Intelligence (TETCI)
 IEEE Transactions on Quantum Engineering (TQE)
 IEEE Transactions on Dependable and Secure Computing (TDSC)
+IEEE Transactions on Mobile Computing (TMC)
 IEEE Journal of Biomedical and Health Informatics (JBHI)
 BMC Medical Informatics and Decision Making
 IEEE Signal Processing Letters (SPL)
@@ -46,6 +48,7 @@ EPJ Quantum Technology
 IOP Journal of Neural Engineering
 IOP Physiological Measurement
 Taylor & Francis Behaviour & Information Technology (BIT)
+Taylor & Francis IETE Journal of Research
 Springer International Journal of Machine Learning and Cybernetics
 Springer Cognitive Neurodynamics
 Springer Journal of Bionic Engineering
@@ -60,6 +63,7 @@ Journal of Medical Internet Research (JMIR)
 Elsevier Neural Networks
 Elsevier Applied Soft Computing
 Elsevier Ain Shams Engineering Journal (ASEJ)
+Elsevier MethodsX
 Emerald Applied Computing and Informatics (ACI)
 IOP Machine Learning: Science and Technology (MLST)
 Springer Journal of Imaging Informatics in Medicine (JIIM)
