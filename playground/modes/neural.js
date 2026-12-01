@@ -81,14 +81,75 @@ export class SyntheticEEG {
   rhythmAmplitude(c, t) {
     return this.params.amplitude * bandWeight(this.params.band, CHANNELS[c].dir) * this.envelope(c, t);
   }
-  sample(c, n) {
+  /** Parameter-independent part of sample n: 1/f background plus slow drift (µV). */
+  background(c, n) {
     const t = n / FS, ch = this.ch[c];
     let s = 0;
     for (let k = 0; k < ch.f.length; k++) s += ch.a[k] * Math.sin(TAU * ch.f[k] * t + ch.p[k]);
-    s += this.rhythmAmplitude(c, t) * Math.sin(TAU * ch.peak[this.bandIndex()] * t + ch.phase);
-    s += 4 * Math.sin(TAU * 0.07 * t + ch.drift[0]) + 2 * Math.sin(TAU * 0.13 * t + ch.drift[1]);
-    s += this.params.noise * hashGauss(this.seed + 7919 * (c + 1), n);
-    return s;
+    return s + 4 * Math.sin(TAU * 0.07 * t + ch.drift[0]) + 2 * Math.sin(TAU * 0.13 * t + ch.drift[1]);
+  }
+  /** Band rhythm at sample n (µV); depends on the band and amplitude settings. */
+  rhythm(c, n, bandIdx = this.bandIndex()) {
+    const t = n / FS, ch = this.ch[c];
+    return this.rhythmAmplitude(c, t) * Math.sin(TAU * ch.peak[bandIdx] * t + ch.phase);
+  }
+  /** Unit-variance noise at sample n; scaled by the noise setting. */
+  noiseUnit(c, n) {
+    return hashGauss(this.seed + 7919 * (c + 1), n);
+  }
+  sample(c, n) {
+    return this.background(c, n) + this.rhythm(c, n) + this.params.noise * this.noiseUnit(c, n);
+  }
+}
+
+/**
+ * The last `length` samples of every channel, newest at index length − 1. Background and noise do
+ * not depend on the settings, so they are computed once per sample and cached; a settings change
+ * only recomposes the rhythm (refresh), which keeps slider drags cheap. Values equal sample().
+ */
+export class EEGBuffer {
+  constructor(eeg, length = TRACE) {
+    this.eeg = eeg;
+    this.length = length;
+    this.ring = CHANNELS.map(() => new Float32Array(length));
+    this.bg = CHANNELS.map(() => new Float64Array(length));
+    this.nz = CHANNELS.map(() => new Float64Array(length));
+    this.head = null; // index of the newest sample held
+  }
+  slot(n) {
+    return ((n % this.length) + this.length) % this.length;
+  }
+  compose(c, n, k, bandIdx) {
+    const e = this.eeg;
+    this.ring[c][k] = this.bg[c][k] + e.rhythm(c, n, bandIdx) + e.params.noise * this.nz[c][k];
+  }
+  /** Hold samples (last − length, last]; only samples not held yet are computed. */
+  advanceTo(last) {
+    const fresh = this.head === null || last < this.head || last - this.head >= this.length;
+    const from = fresh ? last - this.length + 1 : this.head + 1;
+    const bandIdx = this.eeg.bandIndex();
+    for (let n = from; n <= last; n++) {
+      const k = this.slot(n);
+      for (let c = 0; c < CHANNELS.length; c++) {
+        this.bg[c][k] = this.eeg.background(c, n);
+        this.nz[c][k] = this.eeg.noiseUnit(c, n);
+        this.compose(c, n, k, bandIdx);
+      }
+    }
+    this.head = last;
+  }
+  /** Settings changed: recompose the held samples from the cached background and noise. */
+  refresh() {
+    if (this.head === null) return;
+    const bandIdx = this.eeg.bandIndex();
+    for (let n = this.head - this.length + 1; n <= this.head; n++) {
+      const k = this.slot(n);
+      for (let c = 0; c < CHANNELS.length; c++) this.compose(c, n, k, bandIdx);
+    }
+  }
+  /** Sample i of channel c, i = 0 oldest … length − 1 newest. */
+  at(c, i) {
+    return this.ring[c][this.slot(this.head - this.length + 1 + i)];
   }
 }
 
@@ -148,6 +209,37 @@ export function brainCloud(count, seed = SEED) {
   return { count, pos, nrm, fold, wts, electrodes: E.map((e) => e.map((v) => v * 1.12)) };
 }
 
+/**
+ * Which samples to draw for a trace of n samples spread over `cols` pixel columns. With room for
+ * every sample (n ≤ 2·cols) all are kept. Otherwise min/max decimation: the first and last sample,
+ * plus each column's minimum and maximum in time order, so every column keeps its full vertical
+ * extent (no peak is lost) with at most two vertices. Writes indices into `out`
+ * (length ≥ n + 2) and returns how many were written.
+ */
+export function traceVertices(value, n, cols, out) {
+  let k = 0;
+  if (n <= 2 * cols) {
+    for (let i = 0; i < n; i++) out[k++] = i;
+    return k;
+  }
+  out[k++] = 0;
+  let start = 1;
+  for (let col = 0; col < cols; col++) {
+    const end = Math.min(n, Math.round(((col + 1) * (n - 1)) / cols) + 1);
+    if (end <= start) continue;
+    let iLo = start, iHi = start, lo = value(start), hi = lo;
+    for (let i = start + 1; i < end; i++) {
+      const v = value(i);
+      if (v < lo) { lo = v; iLo = i; } else if (v > hi) { hi = v; iHi = i; }
+    }
+    out[k++] = Math.min(iLo, iHi);
+    if (iLo !== iHi) out[k++] = Math.max(iLo, iHi);
+    start = end;
+  }
+  if (out[k - 1] !== n - 1) out[k++] = n - 1;
+  return k;
+}
+
 const POINTS = [1800, 3600, 6400];
 const LIGHT = (() => { const l = [-0.45, 0.55, 0.7], m = Math.hypot(...l); return l.map((v) => v / m); })();
 
@@ -182,36 +274,22 @@ export default {
     const win = hann(WINDOW);
     const scratch = { re: new Float64Array(WINDOW), im: new Float64Array(WINDOW), amp: new Float64Array(WINDOW / 2 + 1), freq: new Float64Array(WINDOW / 2 + 1) };
     const seg = new Float64Array(WINDOW);
-    const ring = CHANNELS.map(() => new Float32Array(TRACE));
+    const buf = new EEGBuffer(eeg);
+    const vertexIdx = new Int32Array(TRACE + 2);
     const grid = new GlyphGrid();
     const accentRgb = hexToRgb('#7fb8a4');
     const palette = rampPalette(['#77726a', '#e9e4d8', '#9fd6c0'], 8);
     let cloud = null, w = 0, hgt = 0, layout = null;
     const YAW0 = -Math.PI / 2 + 0.4;
-    let t = 0, head = -1, yaw = YAW0, spin = 12, channel = 6, spectrum = null, ymax = 10;
+    let t = 0, yaw = YAW0, spin = 12, channel = 6, spectrum = null, ymax = 10;
     const proj = [0, 0, 0];
 
     function ensureCloud() {
       const n = POINTS[api.detailIndex()];
       if (!cloud || cloud.count !== n) cloud = brainCloud(n);
     }
-    function regenerate() {
-      const last = Math.floor(t * FS);
-      for (let c = 0; c < CHANNELS.length; c++) {
-        for (let n = last - TRACE + 1; n <= last; n++) ring[c][((n % TRACE) + TRACE) % TRACE] = eeg.sample(c, n);
-      }
-      head = last;
-    }
-    function advance() {
-      const last = Math.floor(t * FS);
-      if (last - head > TRACE) { regenerate(); return; }
-      for (let n = head + 1; n <= last; n++) {
-        const k = ((n % TRACE) + TRACE) % TRACE;
-        for (let c = 0; c < CHANNELS.length; c++) ring[c][k] = eeg.sample(c, n);
-      }
-      head = last;
-    }
-    const at = (c, i) => ring[c][(((head - TRACE + 1 + i) % TRACE) + TRACE) % TRACE]; // i = 0 oldest
+    const advance = () => buf.advanceTo(Math.floor(t * FS));
+    const at = (c, i) => buf.at(c, i); // i = 0 oldest
     function computeSpectrum() {
       for (let i = 0; i < WINDOW; i++) seg[i] = at(channel, TRACE - WINDOW + i);
       spectrum = amplitudeSpectrum(seg, FS, win, scratch, 'linear');
@@ -238,10 +316,10 @@ export default {
       value: eeg.params.band,
       hint: 'Illustrative limits; conventions vary. γ capped at 45 Hz for display.',
       wide: true,
-      onChange: (v) => { eeg.params.band = v; regenerate(); },
+      onChange: (v) => { eeg.params.band = v; buf.refresh(); },
     });
-    C.slider({ label: 'Rhythm amplitude', min: 0, max: 60, step: 1, value: eeg.params.amplitude, format: (v) => `${v} µV`, onInput: (v) => { eeg.params.amplitude = v; regenerate(); } });
-    C.slider({ label: 'Noise σ', min: 0, max: 30, step: 0.5, value: eeg.params.noise, format: (v) => `${v.toFixed(1)} µV`, onInput: (v) => { eeg.params.noise = v; regenerate(); } });
+    C.slider({ label: 'Rhythm amplitude', min: 0, max: 60, step: 1, value: eeg.params.amplitude, format: (v) => `${v} µV`, onInput: (v) => { eeg.params.amplitude = v; buf.refresh(); } });
+    C.slider({ label: 'Noise σ', min: 0, max: 30, step: 0.5, value: eeg.params.noise, format: (v) => `${v.toFixed(1)} µV`, onInput: (v) => { eeg.params.noise = v; buf.refresh(); } });
     C.slider({ label: 'Rotation', min: -40, max: 40, step: 1, value: spin, format: (v) => `${v}°/s`, hint: 'Auto-rotation speed. You can also drag the brain sideways.', onInput: (v) => { spin = v; } });
     C.select({ label: 'Spectrum channel', options: CHANNELS.map((c, i) => ({ value: String(i), label: c.name })), value: String(channel), onChange: (v) => { channel = +v; } });
 
@@ -313,27 +391,42 @@ export default {
       tag(ctx, 'stylised surface · glow = synthetic band envelope', B.x + 8, B.y + B.h - 12, { px: 9, color: THEME.inkDim });
     }
 
+    /** Adds one channel's last 4 s to the current path; vertices are actual samples at their own x. */
+    function tracePath(ctx, r, c, yc, uvPerPx) {
+      const sx = r.w / (TRACE - 1);
+      const n = traceVertices((i) => at(c, i), TRACE, Math.floor(r.w), vertexIdx);
+      for (let k = 0; k < n; k++) {
+        const i = vertexIdx[k], x = r.x + i * sx, y = yc - at(c, i) / uvPerPx;
+        if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+    }
+
     function drawTraces(ctx) {
       const r = panel(ctx, layout.traces.x, layout.traces.y, layout.traces.w, layout.traces.h, 'EEG · 8 channels · last 4 s', { pad: [20, 44, 22, 38] });
       const rowH = r.h / CHANNELS.length;
       const uvPerPx = 100 / rowH; // one row spans 100 µV
       axes(ctx, r, { x: { min: -4, max: 0, ticks: [-4, -3, -2, -1, 0], format: (v) => `${v}s` } });
-      const ys = (c, i) => -at(c, i) / uvPerPx;
+      const rowY = (c) => r.y + rowH * (c + 0.5);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+      // Unselected channels in one path, at most one device pixel wide: thin strokes take the
+      // rasteriser's fast hairline path. On DPR-2 screens 0.9 px would be 1.8 device px and cost
+      // ~3x the main-thread time; the thinner line is drawn more opaque to keep its visual weight.
+      const hair = Math.min(0.9, 1 / api.surface.dpr);
+      ctx.lineWidth = hair;
+      ctx.strokeStyle = hair < 0.9 ? 'rgba(233, 228, 216, 0.88)' : THEME.inkDim;
+      ctx.beginPath();
+      for (let c = 0; c < CHANNELS.length; c++) if (c !== channel) tracePath(ctx, r, c, rowY(c), uvPerPx);
+      ctx.stroke();
+      ctx.strokeStyle = '#9fd6c0';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      tracePath(ctx, r, channel, rowY(channel), uvPerPx);
+      ctx.stroke();
+      ctx.restore();
       for (let c = 0; c < CHANNELS.length; c++) {
-        const yc = r.y + rowH * (c + 0.5);
+        const yc = rowY(c);
         const sel = c === channel;
-        ctx.save();
-        ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
-        ctx.strokeStyle = sel ? '#9fd6c0' : THEME.inkDim;
-        ctx.lineWidth = sel ? 1.4 : 0.9;
-        ctx.beginPath();
-        const step = Math.max(1, Math.floor(TRACE / (r.w * 2)));
-        for (let i = 0; i < TRACE; i += step) {
-          const x = r.x + (i / (TRACE - 1)) * r.w, y = yc + ys(c, i);
-          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-        }
-        ctx.stroke();
-        ctx.restore();
         font(ctx, 10);
         ctx.fillStyle = sel ? '#9fd6c0' : THEME.ink;
         ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
@@ -380,7 +473,7 @@ export default {
     }
 
     ensureCloud();
-    regenerate();
+    advance();
     computeSpectrum();
 
     return {
@@ -400,7 +493,7 @@ export default {
         drawSpectrum(ctx, stats);
         this.last = stats;
       },
-      reset() { t = 0; yaw = YAW0; ymax = 10; regenerate(); computeSpectrum(); },
+      reset() { t = 0; yaw = YAW0; ymax = 10; advance(); computeSpectrum(); },
       readouts() {
         const s = this.last || bandStats();
         return [

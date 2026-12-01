@@ -76,8 +76,10 @@ one rhythm in the selected band with a slow envelope in [0.3, 1] × amplitude + 
 0.13 Hz) + hash-seeded Gaussian noise (so any sample can be regenerated). Bands used: δ 1–4,
 θ 4–8, α 8–13, β 13–30, γ 30–45 Hz (illustrative; γ capped for display). Spectrum: last 512
 samples, mean and linear trend removed, periodic Hann window, radix-2 FFT, single-sided and
-scaled so a bin-centred sinusoid of amplitude A reads A. The brain cloud is a stylised shape;
-its brightness interpolates the synthetic band envelope from eight electrode sites with
+scaled so a bin-centred sinusoid of amplitude A reads A. Traces show all 1 024 samples when
+there is at least half a pixel per sample; on narrower panels each pixel column draws its
+minimum and maximum sample (min/max decimation), so no peak is dropped. The brain cloud is a
+stylised shape; its brightness interpolates the synthetic band envelope from eight electrode sites with
 Gaussian weights. It is **not** source localization.
 
 **Quantum.** Coherent, monochromatic point sources without geometric spreading; a₁ = 1.
