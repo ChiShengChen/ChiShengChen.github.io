@@ -209,7 +209,7 @@ IET Quantum Communication
 
     \resumeSubheading
       {Brain Research Center, National Tsing Hua University}{Hsinchu, Taiwan}
-      {Research Assistant, Advisor: Prof. Ann-Shyn Chiang}{Aug 2026 \textbf{--} Now}
+      {Research Assistant, Advisors: Prof. Ann-Shyn Chiang \& Prof. Yen-Jen Lin}{Aug 2026 \textbf{--} Now}
         \resumeItemListStart
             \resumeItem{Building NeuronLit, an LLM pipeline linking the Drosophila literature to the connectome (FlyWire, MaleCNS, hemibrain) to propose source-traced circuit hypotheses, with a self-audit of its own failure modes.}
             \resumeItem{Designing FlyBench, a benchmark of which fly behaviours a connectome-constrained whole-CNS model reproduces from wiring alone (8 assays, thresholds fixed before each run, shuffled-connectome controls).}
