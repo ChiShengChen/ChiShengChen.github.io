@@ -206,7 +206,15 @@ IET Quantum Communication
             \resumeItem{Building a real-time EMS trauma-triage pipeline (ASR -> LLM-agent event extraction -> structured prediction) on an EMS database of 4M+ patient records, using multimodal AI.}
             \resumeItem{Co-developed webcam-based open-surgical skill assessment (hand keypoint detection; CLINICCAI 2026 poster) and a capture-clock methodology for browser webcam gaze (DEMI 2026 spotlight talk).}
         \resumeItemListEnd
-        
+
+    \resumeSubheading
+      {Brain Research Center, National Tsing Hua University}{Hsinchu, Taiwan}
+      {Research Assistant, Advisor: Prof. Ann-Shyn Chiang}{Aug 2026 \textbf{--} Now}
+        \resumeItemListStart
+            \resumeItem{Building NeuronLit, an LLM pipeline linking the Drosophila literature to the connectome (FlyWire, MaleCNS, hemibrain) to propose source-traced circuit hypotheses, with a self-audit of its own failure modes.}
+            \resumeItem{Designing FlyBench, a benchmark of which fly behaviours a connectome-constrained whole-CNS model reproduces from wiring alone (8 assays, thresholds fixed before each run, shuffled-connectome controls).}
+        \resumeItemListEnd
+
     \resumeSubheading
       {OpenAI (contractor via Mercor)}{Remote (US)}
       {AI Trainer}{Mar 2025 \textbf{--} Oct 2025}
