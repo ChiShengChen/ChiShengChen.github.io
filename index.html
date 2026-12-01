@@ -19,6 +19,158 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Chi-Sheng (Michael) Chen — Machine Learning for Clinical Time Series</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Research Playground mode switch: inlined (≈1.3 KiB gzip) so it adds no render-blocking request.
+       Source of truth: playground/switch.css. Everything else loads only after a visitor opts in. -->
+  <style id="pg-switch-css">
+  /* Research Playground: compact mode switch on the academic homepage.
+     Loaded on the default page, so it stays small and touches nothing outside .pg-switch,
+     the playground mount point and the deep-link boot state. */
+
+  .pg-switch {
+    margin: -8px 0 14px;
+    /* the site's own serif: a monospace face here would load a second system font before first
+       paint (measured +8 ms FCP); whole-pixel line box so content below shifts by whole pixels */
+    font-size: 13.5px;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .pg-switch ul {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 3px 2px;
+  }
+
+  .pg-switch li {
+    flex: none;
+    margin: 0;
+  }
+
+
+  .pg-switch a {
+    display: inline-block;
+    margin: 0;
+    padding: 1px 8px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #5f6368;
+  }
+
+  .pg-switch a:hover {
+    border-color: #d3d3d3;
+    color: #222;
+    text-decoration: none;
+  }
+
+  .pg-switch a[aria-current="page"] {
+    border-color: #3c4043;
+    color: #111;
+  }
+
+  .pg-switch a:focus-visible {
+    outline: 2px solid #1a0dab;
+    outline-offset: 1px;
+  }
+
+  .pg-switch .pg-switch-label {
+    padding: 0 4px 0 10px;
+    line-height: 18px;
+    color: #80868b;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pg-switch .pg-switch-label::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 12px;
+    margin-right: 12px;
+    background: #d0d0d0;
+    vertical-align: -1px;
+  }
+
+  .pg-switch-note {
+    display: block;
+    margin-top: 2px;
+    color: #6b6b6b;
+    font-size: 11px;
+  }
+
+  .pg-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* explicit ?mode= deep link: keep the academic view out of sight until the mode mounts */
+  .pg-boot #academic-view {
+    display: none;
+  }
+
+  /* loading / error states, shown before playground.css is applied */
+  .pg-status {
+    min-height: 40vh;
+    margin: 4px 0 0;
+    padding: 28px 24px;
+    border-radius: 6px;
+    background: #111315;
+    color: #e9e4d8;
+    font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  .pg-status a { color: #e9e4d8; text-decoration: underline; }
+  .pg-status button { font: inherit; }
+
+  /* narrow screens: one horizontally scrolling row; Academic stays pinned and visible */
+  @media (max-width: 600px) {
+    .pg-switch {
+      margin: -10px -20px 12px;
+      font-size: 13px;
+    }
+    .pg-switch ul {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      padding: 3px 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pg-switch ul::-webkit-scrollbar {
+      display: none;
+    }
+    .pg-switch li:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      padding-right: 2px;
+      background: #fff;
+    }
+    .pg-switch .pg-switch-label {
+      padding-left: 6px;
+    }
+    .pg-switch .pg-switch-label::before {
+      margin-right: 8px;
+    }
+  }
+  </style>
+  <script>
+  // Research Playground: only on an explicit ?mode= deep link, keep the academic view hidden
+  // until the mode mounts (falls back to the academic view after 4 s if scripts fail).
+  (function () { try { var m = new URLSearchParams(location.search).get('mode'); if (/^(neural|quantum|dynamics|thermal|latent)$/.test(m || '')) { var d = document.documentElement; d.classList.add('pg-boot'); setTimeout(function () { d.classList.remove('pg-boot'); }, 4000); } } catch (e) {} })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -85,6 +237,21 @@
     <a href="activities.html">Talks &amp; Service</a> <span class="sep">/</span>
     <a href="CV_ChiSheng_Chen.pdf?v=2026-12-01d">CV</a>
   </nav>
+
+  <nav class="pg-switch" aria-label="Site view: academic homepage or Research Playground">
+    <ul>
+      <li><a href="./" data-mode="academic" aria-current="page">Academic</a></li>
+      <li class="pg-switch-label" aria-hidden="true">Playground</li>
+      <li><a href="?mode=neural" data-mode="neural">Neural</a></li>
+      <li><a href="?mode=quantum" data-mode="quantum">Quantum</a></li>
+      <li><a href="?mode=dynamics" data-mode="dynamics">Dynamics</a></li>
+      <li><a href="?mode=thermal" data-mode="thermal">Thermal</a></li>
+      <li><a href="?mode=latent" data-mode="latent">Latent</a></li>
+    </ul>
+    <noscript><span class="pg-switch-note">The interactive playground modes need JavaScript; the academic site below works without it.</span></noscript>
+  </nav>
+
+  <main id="academic-view">
 
   <section class="about" id="about">
     <div class="about-photo">
@@ -593,6 +760,8 @@
 
   <p class="section-intro more-pointer">More: <a href="projects.html">agentic-AI &amp; production projects, technical skills</a> · <a href="activities.html">teaching, invited talks &amp; reviewing</a> · <a href="publications.html">full publication list</a>.</p>
 
+  </main>
+
 </div>
 
 <div class="lightbox" id="lightbox">
@@ -630,6 +799,18 @@
 document.querySelectorAll('a.js-email').forEach(function(a) {
   a.href = 'mailto:' + a.dataset.u + '@' + a.dataset.d;
 });
+</script>
+
+<!-- Research Playground controller (≈3 KiB gzip). For an explicit ?mode= deep link it loads at once;
+     otherwise only when the browser is idle after the academic page has painted. Until then the
+     switch links work as plain ?mode= links. It never starts a mode on its own. -->
+<script>
+(function () {
+  function load() { var s = document.createElement('script'); s.type = 'module'; s.src = 'playground/mode-controller.js'; document.body.appendChild(s); }
+  if (document.documentElement.classList.contains('pg-boot')) load();
+  else if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2000 });
+  else setTimeout(load, 300);
+})();
 </script>
 
 <footer style="text-align: center; padding: 24px 0; margin-top: 40px; border-top: 1px solid #e0e0e0; color: #888; font-size: 14px;">

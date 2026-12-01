@@ -1,0 +1,143 @@
+/* Research Playground: compact mode switch on the academic homepage.
+   Loaded on the default page, so it stays small and touches nothing outside .pg-switch,
+   the playground mount point and the deep-link boot state. */
+
+.pg-switch {
+  margin: -8px 0 14px;
+  /* the site's own serif: a monospace face here would load a second system font before first
+     paint (measured +8 ms FCP); whole-pixel line box so content below shifts by whole pixels */
+  font-size: 13.5px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.pg-switch ul {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 3px 2px;
+}
+
+.pg-switch li {
+  flex: none;
+  margin: 0;
+}
+
+
+.pg-switch a {
+  display: inline-block;
+  margin: 0;
+  padding: 1px 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #5f6368;
+}
+
+.pg-switch a:hover {
+  border-color: #d3d3d3;
+  color: #222;
+  text-decoration: none;
+}
+
+.pg-switch a[aria-current="page"] {
+  border-color: #3c4043;
+  color: #111;
+}
+
+.pg-switch a:focus-visible {
+  outline: 2px solid #1a0dab;
+  outline-offset: 1px;
+}
+
+.pg-switch .pg-switch-label {
+  padding: 0 4px 0 10px;
+  line-height: 18px;
+  color: #80868b;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pg-switch .pg-switch-label::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  margin-right: 12px;
+  background: #d0d0d0;
+  vertical-align: -1px;
+}
+
+.pg-switch-note {
+  display: block;
+  margin-top: 2px;
+  color: #6b6b6b;
+  font-size: 11px;
+}
+
+.pg-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* explicit ?mode= deep link: keep the academic view out of sight until the mode mounts */
+.pg-boot #academic-view {
+  display: none;
+}
+
+/* loading / error states, shown before playground.css is applied */
+.pg-status {
+  min-height: 40vh;
+  margin: 4px 0 0;
+  padding: 28px 24px;
+  border-radius: 6px;
+  background: #111315;
+  color: #e9e4d8;
+  font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.pg-status a { color: #e9e4d8; text-decoration: underline; }
+.pg-status button { font: inherit; }
+
+/* narrow screens: one horizontally scrolling row; Academic stays pinned and visible */
+@media (max-width: 600px) {
+  .pg-switch {
+    margin: -10px -20px 12px;
+    font-size: 13px;
+  }
+  .pg-switch ul {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding: 3px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pg-switch ul::-webkit-scrollbar {
+    display: none;
+  }
+  .pg-switch li:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    padding-right: 2px;
+    background: #fff;
+  }
+  .pg-switch .pg-switch-label {
+    padding-left: 6px;
+  }
+  .pg-switch .pg-switch-label::before {
+    margin-right: 8px;
+  }
+}
