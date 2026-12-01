@@ -458,7 +458,7 @@ export default {
           ['rack exhaust (mean)', `${mean('exhaust').toFixed(1)} °C*`],
           ['hottest air', `${hot.T.toFixed(1)} °C*${hot.slot >= 0 ? ` · server ${hot.slot + 1}` : ''}`],
           ['heat removed / added', e.qin > 0 ? (e.qout / e.qin).toFixed(2) : '—'],
-          ['solver', `Δt ${model.dt.toFixed(4)} · ${api.isRunning() ? `${lastFrameSub} substeps/frame` : 'paused'} · ${model.nx}×${model.ny} grid`],
+          ['solver', `Δt ${model.dt.toFixed(4)} · ${api.isRunning() ? `${lastFrameSub || '—'} substeps/frame` : 'paused'} · ${model.nx}×${model.ny} grid`],
         ];
       },
       describe() {

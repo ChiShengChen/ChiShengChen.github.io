@@ -50,6 +50,15 @@ export function createSurface(host, { onResize, label } = {}) {
   const ro = new ResizeObserver(() => s.resize());
   ro.observe(host);
   s.resize();
+  // a pixel-ratio change (zoom at max width, another monitor) does not resize the box
+  let mq = null;
+  const onDpr = () => { s.resize(); watchDpr(); };
+  const watchDpr = () => {
+    mq?.removeEventListener?.('change', onDpr);
+    mq = window.matchMedia?.(`(resolution: ${window.devicePixelRatio || 1}dppx)`) || null;
+    mq?.addEventListener?.('change', onDpr);
+  };
+  watchDpr();
   s.clear = () => {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -57,6 +66,7 @@ export function createSurface(host, { onResize, label } = {}) {
   };
   s.destroy = () => {
     ro.disconnect();
+    mq?.removeEventListener?.('change', onDpr);
     canvas.remove();
     canvas.width = 0; // release the backing store promptly
     canvas.height = 0;

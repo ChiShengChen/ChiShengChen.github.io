@@ -115,7 +115,8 @@ export function createHost(def, { container, announce, academicHref, onBack, pos
     signal,
     detailIndex: () => DETAILS.indexOf(settings.detail),
     reducedMotion: () => motion.matches,
-    isRunning: () => !!loop?.running,
+    // "animating": true inside frames too (loop.running is 0 while a frame callback executes)
+    isRunning: () => !!loop?.active,
     changed: () => changed(),
     requestDraw: () => requestDraw(),
     announce,
@@ -191,30 +192,38 @@ export function createHost(def, { container, announce, academicHref, onBack, pos
     loop = new Loop(frame);
     loop.userPaused = motion.matches; // reduced motion: static first frame, Play is explicit
     if (document.hidden) loop.suspended.add('hidden');
-    updatePlay();
-    drawNow();
-    describeNow();
-    document.addEventListener('visibilitychange', () => loop.setSuspended('hidden', document.hidden), { signal });
-    motion.addEventListener('change', (e) => {
-      if (e.matches && !loop.userPaused) {
-        loop.setUserPaused(true);
-        updatePlay();
-        announce('Animation paused because reduced motion is preferred.');
-      }
-    }, { signal });
-    surface.canvas.addEventListener('contextlost', () => loop.setSuspended('context', true), { signal });
-    surface.canvas.addEventListener('contextrestored', () => {
-      clearAtlasCache();
-      loop.setSuspended('context', false);
+    try {
+      updatePlay();
       drawNow();
-    }, { signal });
-    if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver((entries) => {
-        const e = entries[entries.length - 1];
-        loop?.setSuspended('offscreen', !e.isIntersecting);
-      });
-      io.observe(stage);
+      describeNow();
+      document.addEventListener('visibilitychange', () => loop.setSuspended('hidden', document.hidden), { signal });
+      const onMotion = (e) => {
+        if (e.matches && !loop.userPaused) {
+          loop.setUserPaused(true);
+          updatePlay();
+          announce('Animation paused because reduced motion is preferred.');
+        }
+      };
+      if (motion.addEventListener) motion.addEventListener('change', onMotion, { signal });
+      else if (motion.addListener) { motion.addListener(onMotion); signal.addEventListener('abort', () => motion.removeListener(onMotion)); }
+      surface.canvas.addEventListener('contextlost', () => loop.setSuspended('context', true), { signal });
+      surface.canvas.addEventListener('contextrestored', () => {
+        clearAtlasCache();
+        loop.setSuspended('context', false);
+        drawNow();
+      }, { signal });
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver((entries) => {
+          const e = entries[entries.length - 1];
+          loop?.setSuspended('offscreen', !e.isIntersecting);
+        });
+        io.observe(stage);
+      }
+    } catch (err) {
+      fail(err);
+      return false;
     }
+    if (failed) return false;
     loop.sync();
     return true;
   }
@@ -251,7 +260,7 @@ export function createHost(def, { container, announce, academicHref, onBack, pos
   }
   /** Redraw once while paused (the running loop redraws every frame anyway). */
   function requestDraw() {
-    if (destroyed || failed || !inst || loop?.running || drawRaf) return;
+    if (destroyed || failed || !inst || loop?.active || drawRaf) return;
     drawRaf = requestAnimationFrame(() => {
       drawRaf = 0;
       drawNow();
@@ -316,6 +325,7 @@ export function createHost(def, { container, announce, academicHref, onBack, pos
     failed = true;
     loop?.destroy();
     io?.disconnect();
+    ac.abort(); // drop visibility / motion / canvas listeners of the failed instance
     // keep text, method, links and back links; replace the stage with an explanation
     const why = err instanceof RendererError ? err.message : 'The visualization stopped because of an unexpected error.';
     surface?.destroy();
@@ -335,7 +345,7 @@ export function createHost(def, { container, announce, academicHref, onBack, pos
   return {
     root,
     mount,
-    pause() { loop?.setUserPaused(true); updatePlay(); },
+    pause() { loop?.setUserPaused(true); updatePlay(); requestDraw(); },
     resume() { loop?.setUserPaused(false); updatePlay(); },
     resize() { surface?.resize(); },
     focusTitle() { heading.focus(); },

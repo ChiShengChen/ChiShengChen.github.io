@@ -115,7 +115,8 @@ function init() {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = 'Retry';
-      b.addEventListener('click', () => { current = null; apply(mode); });
+      // a failed dynamic import stays cached in this document's module map: reload to retry
+      b.addEventListener('click', () => location.reload());
       box.append(b, ' ');
       const a = document.createElement('a');
       a.href = rel(urlFor('academic'));
@@ -133,6 +134,9 @@ function init() {
     const my = ++token;
     current = mode;
     markActive(mode);
+    // back/forward can destroy the view that holds focus: keep focus on the switch instead
+    const focusLost = view && view.contains(document.activeElement);
+    const keepFocus = () => { if (focusLost) links.find((a) => a.dataset.mode === mode)?.focus({ preventScroll: true }); };
 
     if (mode === 'academic') {
       destroyHost();
@@ -143,7 +147,7 @@ function init() {
       if (opts.initial) return;
       if (opts.hash) scrollToId(opts.hash);
       else window.scrollTo(0, academicScroll);
-      if (opts.focusSwitch) links[0].focus();
+      if (opts.focusSwitch || focusLost) links[0].focus({ preventScroll: true });
       announce('Academic site shown.');
       return;
     }
@@ -169,13 +173,15 @@ function init() {
         onBack: () => go('academic', { focusSwitch: true }),
         position: `${String(order.indexOf(mode) + 1).padStart(2, '0')} / ${String(order.length).padStart(2, '0')}`,
       });
-      host.mount();
+      const ok = host.mount(); // on failure the host has already announced why
       html.classList.remove('pg-boot');
       if (view.getBoundingClientRect().top < 0) nav.scrollIntoView({ block: 'start' });
-      if (!opts.initial) announce(`${label(mode)} playground opened below.`);
+      keepFocus();
+      if (ok && !opts.initial) announce(`${label(mode)} playground opened below.`);
     } catch (err) {
       if (my !== token) return;
       html.classList.remove('pg-boot');
+      keepFocus();
       showStatus(mode, `The ${label(mode)} visualization could not be loaded (${err.message || 'network error'}). The academic site is unaffected.`, true);
       announce(`${label(mode)} could not be loaded.`);
     }
