@@ -6,8 +6,5 @@ research_plan/
 # Imperial application CV: private phone / IELTS / residence details, never publish
 cv_tex/cv_imperial.*
 
-# test harness (tests/ is not part of the site build)
-tests/node_modules/
-tests/test-results/
-tests/playwright-report/
-tests/artifacts/
+# playground test harness: kept on the local research-playground branch, never in this public repo
+tests/
