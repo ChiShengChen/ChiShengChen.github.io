@@ -147,8 +147,8 @@
 
 % Unfilled facts in the Imperial variant show up in red so they cannot ship by accident
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
-% UK convention drops the German-style double title
-\ifimperial\def\ProfDr{Prof.}\else\def\ProfDr{Prof. Dr.}\fi
+% Single title: the German-style "Prof. Dr." reads oddly to US/UK committees
+\def\ProfDr{Prof.}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
@@ -226,7 +226,7 @@
 \ifindustry
 Research engineer building LLM-agent systems and time-series/multimodal models, with an emphasis on verifiable evaluation. Building an ASR $\rightarrow$ LLM-agent $\rightarrow$ prediction pipeline on an EMS database of 4M+ patient records at Harvard/BIDMC; 3rd place (Healthcare Agent track) at Berkeley RDI AgentX-AgentBeats 2026, 1,300+ teams overall; led LLM token-efficiency research for a quant-trading firm; EEG treatment-response model in routine clinical use. 50 publications, 536 citations; ICML Gold Reviewer.
 \else
-Chi-Sheng (Michael) Chen builds machine learning for physiological time series along one arc --- from representation, to foundation models, to clinical deployment. He develops interpretable, clinician-interrogable frequency-domain and geometric representations of clinical biosignals (FreqLens, SPD Token Transformer) and scales them into biosignal foundation models (Large Cognition Model). His EEG-based depression-treatment model is in routine outpatient use at Taipei Veterans General Hospital's Precision Depression Intervention Center (PreDIC), and at Harvard/BIDMC he builds multimodal EMS trauma-triage pipelines. He has 50 publications, 536 citations (h-index 13, i10-index 16), ICML 2026 Gold Reviewer recognition, and reviewer service across 49 journals (incl.\ TPAMI, NSR, npj Quantum Information). As a secondary methodological line, he explores hybrid quantum-classical architectures for sequence modeling (QASA, QEEGNet).
+Chi-Sheng (Michael) Chen develops machine learning for physiological time series, focusing on EEG and clinical decision support. The EEG model from his M.S.\ work, which predicts whether patients with depression will respond to brain-stimulation treatment, is in routine outpatient use at Taipei Veterans General Hospital's Precision Depression Intervention Center (PreDIC); its cross-dataset validation appeared in the \textit{Journal of Affective Disorders} (2023). He is a Research Assistant at the Brain Research Center, National Tsing Hua University, where he builds language-model tools that connect the fruit-fly literature to the fly brain's wiring map, and a Research Affiliate at Harvard Medical School / BIDMC (remote since Aug 2026), where he builds an EMS trauma-triage pipeline. From human EEG to fly circuits, his common thread is conclusions that can be checked against evidence. His methods work covers interpretable frequency-domain models for time series (FreqLens, under review) and EEG foundation models (Large Cognition Model); a secondary line explores hybrid quantum-classical models (QASA, QEEGNet). He has 50 publications (536 citations, h-index 13, i10-index 16), ICML 2026 Gold Reviewer recognition, and reviewer service for 49 journals (incl.\ TPAMI, NSR, npj Quantum Information).
 \fi
 
 %----------- EDUCATION -----------
@@ -257,7 +257,6 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
         \resumeItemListStart
             \resumeItem{Machine learning application on non-stationary time series data.}
             % \resumeItem{Master Thesis: "EEG Analysis for Prediction of Antidepressant Responses of Transcranial Magnetic Stimulation in Major Depressive Disorder Based on Attentional Convolution Time Series Prototypical Neural Network Model and Classical/Quantum Machine Learning Approaches." Advisor: Prof. Cheng-Ta Li \& Prof. Chung-Ping Chen}
-            \resumeItem{The research EEG model for TMS pattern personalized prediction is currently being applied to real outpatient patients in the Precision Depression Intervention Center (PreDIC), Taipei Veterans General Hospital.}
             % \resumeItem{\textbf{Certificate of the 20th National Innovation Award, clinical research category.}}
             \resumeItem{Master's thesis: ``EEG Analysis for Prediction of Antidepressant Responses of Transcranial Magnetic Stimulation in Major Depressive Disorder Based on Attentional Convolution Time Series Prototypical Neural Network Model and Classical/Quantum Machine Learning Approaches.''}
         \resumeItemListEnd
@@ -275,8 +274,8 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
       \emph{Bachelor of Science in Interdisciplinary Science Degree Program        }
 \ifindustry\else
       \resumeItemListStart
-            \resumeItem{Researching the oxide processing techniques. }
-            \resumeItem{Researching the biomedical signal processing on traditional Chinese medicine data. }
+            \resumeItem{Undergraduate research on oxide materials processing (incl.\ the Max Planck CPfS internship).}
+            \resumeItem{Biomedical signal processing on traditional Chinese medicine data (advisor: Prof.\ Sheng-Chieh Huang).}
         \resumeItemListEnd
 \fi
     
@@ -285,14 +284,55 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
 
 \ifimperial\EducationSection\fi
 
-\ifindustry\section{Experience}\else\section{Research \& Professional Experience}\fi
+%----------- INDUSTRY ENTRIES -----------
+% Defined once, placed twice: inside Experience in the industry variant, and in their own
+% Industry Experience section, right after Research Experience, in the academic and Imperial variants.
+\newcommand{\WhaleForceEntry}{
+    \resumeSubheading
+      {WhaleForce (subsidiary of VICI Holdings)}{Taipei, Taiwan}
+      {Part-time AI Research Advisor}{Aug 2026 \textbf{--} Present}
+        \resumeItemListStart
+            \resumeItem{Advising on LLM token-efficiency research and multi-agent architecture for AI-driven quantitative trading.}
+        \resumeItemListEnd
+}
+\newcommand{\OmnisEntry}{
+    \resumeSubheading
+      {Omnis Labs}{Remote}
+      {Co-Founder}{Sep 2024 \textbf{--} May 2026}
+        \resumeItemListStart
+\ifindustry
+            \resumeItem{AI-driven DeFi liquidity protocol: time-series models drive automated-market-maker (AMM) liquidity positioning, with a backtesting system; ran in production on WBTC/USDC and ETH/USDC pools at 50\%--120\% base fee APR.}
+\else
+            \resumeItem{AI-driven DeFi liquidity positioning protocol with automated market maker (AMM) strategies and backtesting systems.}
+\fi
+        \resumeItemListEnd
+}
+\newcommand{\MediaTekEntry}{
+    \resumeSubheading
+      {MediaTek Inc.}{Hsinchu, Taiwan}
+      {Digital IC R\&D Engineer}{Dec 2021 \textbf{--} Oct 2023}
+        \resumeItemListStart
+\ifindustry
+            \resumeItem{Microprocessor IP for flagship 5G smartphone display SoCs: RTL design of a hardware-virtualization architecture and IP verification with UVM/SystemVerilog.}
+\else
+            \resumeItem{Responsible for microprocessor IP development for flagship 5G smartphones' display and AMBA SoC implementation.}
+            \resumeItem{Hardware virtualization architecture RTL design and IP verification with UVM and SystemVerilog.}
+\fi
+        \resumeItemListEnd
+}
+\newcommand{\OpenAIEntry}{
+    \resumeProjectHeading
+      {\textbf{Other:} OpenAI (contractor via Mercor) --- AI Trainer, RLHF preference data \& model-behavior evaluation}{\textit{\small Mar 2025 \textbf{--} Oct 2025}}
+}
+
+\ifindustry\section{Experience}\else\section{Research Experience}\fi
   \vspace{3pt}
   \resumeSubHeadingListStart
    \resumeSubheading
       {Harvard Medical School \& Beth Israel Deaconess Medical Center}{Boston, MA, USA}
       % {Harvard Medical School}{MA, USA}
       % {Research Fellow}{Nov 2024 \textbf{--} Present}
-      {Research Affiliate, Advisor: \ifimperial Dr Gabriel Brat\else\ifindustry Dr.\ Gabriel Brat\else \ProfDr{} Gabriel Brat\fi\fi}{Nov 2024 \textbf{--} Present}
+      {Research Affiliate, Advisor: \ifimperial Dr Gabriel Brat\else Dr.\ Gabriel Brat\fi}{Nov 2024 \textbf{--} Present}
         \resumeItemListStart
             \resumeItem{On site in Boston, Nov 2024 \textbf{--} Jul 2026; collaborating remotely from Taiwan since Aug 2026.}
             \resumeItem{Building a real-time EMS trauma-triage pipeline (ASR $\rightarrow$ LLM-agent event extraction $\rightarrow$ structured prediction) on an EMS database of \textbf{4M+ patient records}, using multimodal AI.}
@@ -303,30 +343,13 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
       {Brain Research Center, National Tsing Hua University}{Hsinchu, Taiwan}
       {Research Assistant, Advisors: Prof.\ Ann-Shyn Chiang \& Prof.\ Yen-Jen Lin}{Aug 2026 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Building NeuronLit, an LLM pipeline linking the \textit{Drosophila} literature to the connectome (FlyWire, MaleCNS, hemibrain) to propose source-traced circuit hypotheses, with a self-audit of its own failure modes.}
-            \resumeItem{Designing FlyBench, a benchmark of which fly behaviours a connectome-constrained whole-CNS model reproduces from wiring alone (8 assays, thresholds fixed before each run, shuffled-connectome controls).}
+            \resumeItem{Building NeuronLit, a language-model system that reads the fly literature alongside the fly brain's wiring diagram (connectome) to propose circuit hypotheses, each claim linked to its source, and measures where they fail.}
+            \resumeItem{Designing FlyBench, a test suite asking whether a simulated fly brain built only from its wiring diagram reproduces 8 well-known fly behaviours, with pass criteria fixed before each run and randomly rewired brains as controls.}
         \resumeItemListEnd
 
-    \resumeSubheading
-      {WhaleForce (subsidiary of VICI Holdings)}{Taipei, Taiwan}
-      {Fractional Token Efficiency Research Lead (Advisor)}{Aug 2026 \textbf{--} Present}
-        \resumeItemListStart
-            \resumeItem{Advising on LLM token-efficiency research and multi-agent architecture for AI-driven quantitative trading.}
-        \resumeItemListEnd
+\ifindustry\WhaleForceEntry\fi
 
-    \resumeSubheading
-      {Omnis Labs}{Remote}
-      {Co-Founder}{Sep 2024 \textbf{--} May 2026}
-        \resumeItemListStart
-\ifindustry
-            \resumeItem{AI-driven DeFi liquidity protocol: time-series models drive automated-market-maker (AMM) liquidity positioning, with a backtesting system; ran in production on WBTC/USDC and ETH/USDC pools at 50\%--120\% base fee APR.}
-\else
-            \resumeItem{AI-driven DeFi liquidity positioning protocol with automated market maker (AMM) strategies and backtesting systems.}
-\ifimperial\else
-            \resumeItem{Achieved 50\%--120\% base fee APR on WBTC/USDC and ETH/USDC pairs (Katana on SushiSwap) using time-series model-driven AMM strategies.}
-\fi
-\fi
-        \resumeItemListEnd
+\ifindustry\OmnisEntry\fi
         
     % \resumeSubheading
     %   {Bonanza Quant Corporation}{Delaware, USA}
@@ -353,38 +376,26 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
             \resumeItem{Research on nonstationary EEG dynamics and foundation models for brain-computer interfaces.}
         \resumeItemListEnd
 
-    \resumeSubheading
-      {MediaTek Inc.}{Hsinchu, Taiwan}
-      {Digital IC R\&D Engineer}{Dec 2021 \textbf{--} Oct 2023}
-        \resumeItemListStart
-\ifindustry
-            \resumeItem{Microprocessor IP for flagship 5G smartphone display SoCs: RTL design of a hardware-virtualization architecture and IP verification with UVM/SystemVerilog.}
-\else
-            \resumeItem{Responsible for microprocessor IP development for flagship 5G smartphones' display and AMBA SoC implementation.}
-            \resumeItem{Hardware virtualization architecture RTL design and IP verification with UVM and SystemVerilog.}
-\fi
-        \resumeItemListEnd
+\ifindustry\MediaTekEntry\fi
 
 \ifindustry\else
     \resumeSubheading
       {Department of Surgery, National Taiwan University Hospital}{Taipei, Taiwan}
       {Research Assistant, Advisor: Dr. Shuo-Lun Lai }{Jul 2021 \textbf{--} Sep 2021}
         \resumeItemListStart
-            \resumeItem{Deep learning applications on surgery automation with YOLO-based model.}
-            \resumeItem{Developed a prototype for a surgical smoke evacuation system.}
+            \resumeItem{Built deep-learning detectors for surgical gauze: intraoperative detection (Annals of Biomedical Engineering, 2023) and YOLO/R-CNN tracking in minimally invasive surgery (Medical \& Biological Engineering \& Computing, 2025).}
+            \resumeItem{Developed a prototype surgical smoke evacuation system.}
         \resumeItemListEnd
 \fi
 
     \resumeSubheading
       {Department of Psychiatry, Taipei Veterans General Hospital}{Taipei, Taiwan}
-      {Research Assistant, Advisor: \ifindustry Prof.\ Cheng-Ta Li, MD\else \ProfDr{} Cheng-Ta Li \fi}{Sep 2019 \textbf{--} Jun 2021}
+      {Research Assistant, Advisor: Prof.\ Cheng-Ta Li, MD}{Sep 2019 \textbf{--} Jun 2021}
         \resumeItemListStart
             % \resumeItem{Conducted brainwave data collection for a study involving patients diagnosed with major depressive disorder.}
-\ifindustry
             \resumeItem{Built ML models on clinical EEG from major-depressive-disorder patients to predict treatment response; the model (M.S. thesis work) is in routine outpatient use at Taipei VGH's Precision Depression Intervention Center.}
-\else
-            \resumeItem{Collaborated with researchers and clinicians to identify patterns and trends in brainwave activity related to major depressive disorder.}
-            \resumeItem{Utilized machine learning algorithms to develop predictive models based on real-world brainwave data.}
+\ifindustry\else
+            \resumeItem{Cross-dataset validation of the model published in the Journal of Affective Disorders (2023; 2nd author).}
 \fi
         \resumeItemListEnd  
 
@@ -404,15 +415,14 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
       % {Research Internship in Physics of Correlated MatterAdvisor: Dr. Alexander Komarek \& Dr. Li Zhao }{Jul 2018 \textbf{--} Sep 2018}
      {Research Internship, Advisor: Dr. Alexander Komarek \& Dr. Li Zhao }{Jul 2018 \textbf{--} Sep 2018}
         \resumeItemListStart
-            \resumeItem{Searching new possible unconventional superconductors  among Co-based quaternary chalcogenides with diamond like structure CuInCo\textsubscript{2}A\textsubscript{4} / AgInCo\textsubscript{2}A\textsubscript{4} (A = Te, Se, S).}
+            \resumeItem{Searched for candidate unconventional superconductors among Co-based quaternary chalcogenides with a diamond-like structure, CuInCo\textsubscript{2}A\textsubscript{4} / AgInCo\textsubscript{2}A\textsubscript{4} (A = Te, Se, S).}
             % \resumeItem{Synthesized Ca\textsubscript{3}Co\textsubscript{2}O\textsubscript{6} via flux method, ReO\textsubscript{3} Rhenium Trioxide Transport.}
 
         \resumeItemListEnd
 \fi
 
-    \resumeProjectHeading
-      {\textbf{Other:} OpenAI (contractor via Mercor) --- AI Trainer, RLHF preference data \& model-behavior evaluation}{\textit{\small Mar 2025 \textbf{--} Oct 2025}}
 \ifindustry
+    \OpenAIEntry
     \vspace{-6pt}
     \resumeProjectHeading
       {\textbf{Earlier:} NTU Hospital Surgery (surgical-video detection); Max Planck Institute CPfS, Dresden (intern)}{\textit{\small 2018 \textbf{--} 2021}}
@@ -494,7 +504,19 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
   \resumeSubHeadingListEnd
 \fi
 
+\ifindustry\else
+\section{Industry Experience}
+  \vspace{3pt}
+  \resumeSubHeadingListStart
+    \WhaleForceEntry
+    \OmnisEntry
+    \MediaTekEntry
+    \OpenAIEntry
+  \resumeSubHeadingListEnd
+\fi
+
 \ifimperial\else\EducationSection\fi
+
 
 %----------- SKILLS -----------
 
@@ -533,17 +555,17 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
   \resumeSubHeadingListStart
     \small{\item{
 
-    \textbf{Chen, C.S., et al. ``FreqLens: Interpretable Frequency Attribution for Time Series Forecasting''}{ \textit{Under review}, ICLR 2027; \href{https://arxiv.org/abs/2602.08768}{arXiv:2602.08768}.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``FreqLens: Interpretable Frequency Attribution for Time Series Forecasting.''}{ \textit{Under review}, ICLR 2027; \href{https://arxiv.org/abs/2602.08768}{arXiv:2602.08768}.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Large Cognition Model: Towards Pretrained EEG Foundation Model''}{ arXiv preprint (2025), \href{https://arxiv.org/abs/2502.17464}{arXiv:2502.17464} --- \textbf{30 citations}.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Large Cognition Model: Towards Pretrained EEG Foundation Model.''}{ arXiv preprint (2025), \href{https://arxiv.org/abs/2502.17464}{arXiv:2502.17464} --- \textbf{30 citations}.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., Wei, C.S. ``Mind's Eye: Image Recognition by EEG via Multimodal Similarity-Keeping Contrastive Learning''}{ arXiv preprint (2024), \href{https://arxiv.org/abs/2406.16910}{arXiv:2406.16910} --- \textbf{35 citations}.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., Wei, C.S. ``Mind's Eye: Image Recognition by EEG via Multimodal Similarity-Keeping Contrastive Learning.''}{ arXiv preprint (2024), \href{https://arxiv.org/abs/2406.16910}{arXiv:2406.16910} --- \textbf{35 citations}.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures''}{ \href{https://doi.org/10.1109/ICASSP55912.2026.11461991}{IEEE ICASSP 2026}, \textbf{oral}.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures.''}{ \href{https://doi.org/10.1109/ICASSP55912.2026.11461991}{IEEE ICASSP 2026}, \textbf{oral}.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., Brat, G.A. ``Measuring Browser Webcam Gaze Honestly: A Capture-Clock Methodology and Open Reference Implementation''}{ MICCAI DEMI Workshop 2026, \textbf{spotlight talk}; \href{https://arxiv.org/abs/2608.11566}{arXiv:2608.11566}.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., Brat, G.A. ``Measuring Browser Webcam Gaze Honestly: A Capture-Clock Methodology and Open Reference Implementation.''}{ MICCAI DEMI Workshop 2026, \textbf{spotlight talk}; \href{https://arxiv.org/abs/2608.11566}{arXiv:2608.11566}.} \\ \vspace{1pt}
 
-    Li, C.T., \textbf{Chen, C.S., et al. ``Prediction of antidepressant responses to non-invasive brain stimulation using frontal electroencephalogram signals: Cross-dataset comparisons and validation''}{ \href{https://doi.org/10.1016/j.jad.2023.08.059}{Journal of Affective Disorders (2023)}. [2nd author; model deployed at Taipei VGH PreDIC]}
+    Li, C.T., \textbf{Chen, C.S., et al. ``Prediction of antidepressant responses to non-invasive brain stimulation using frontal electroencephalogram signals: Cross-dataset comparisons and validation.''}{ \href{https://doi.org/10.1016/j.jad.2023.08.059}{Journal of Affective Disorders (2023)}. [2nd author; model deployed at Taipei VGH PreDIC]}
     }}
   \resumeSubHeadingListEnd
 
@@ -556,23 +578,23 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
   \resumeSubHeadingListStart
     \small{\item{
 
-    \textbf{Chen, C.S., et al. ``FreqLens: Interpretable Frequency Attribution for Time Series Forecasting''}{ \textit{Under review}, ICLR 2027; arXiv:2602.08768.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``FreqLens: Interpretable Frequency Attribution for Time Series Forecasting.''}{ \textit{Under review}, ICLR 2027; arXiv:2602.08768.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``A Unified SPD Token Transformer Framework for EEG Classification: Systematic Comparison of Geometric Embeddings''}{ \textit{Under review}, Neurocomputing (Elsevier), 2026; arXiv:2601.21521.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``A Unified SPD Token Transformer Framework for EEG Classification: Systematic Comparison of Geometric Embeddings.''}{ \textit{Under review}, Neurocomputing (Elsevier), 2026; arXiv:2601.21521.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Large Cognition Model: Towards Pretrained EEG Foundation Model''}{ arXiv preprint (2025), arXiv:2502.17464 --- \textbf{30 citations}.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Large Cognition Model: Towards Pretrained EEG Foundation Model.''}{ arXiv preprint (2025), arXiv:2502.17464 --- \textbf{30 citations}.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., Wei, C.S. ``Mind's Eye: Image Recognition by EEG via Multimodal Similarity-Keeping Contrastive Learning''}{ arXiv preprint (2024), arXiv:2406.16910 --- \textbf{35 citations}.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., Wei, C.S. ``Mind's Eye: Image Recognition by EEG via Multimodal Similarity-Keeping Contrastive Learning.''}{ arXiv preprint (2024), arXiv:2406.16910 --- \textbf{35 citations}.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Exploring the Potential of Electroencephalography Signal–Based Image Generation Using Diffusion Models: Integrative Framework Combining Mixed Methods and Multimodal Analysis''}{ JMIR Medical Informatics (2025), https://doi.org/10.2196/72027 .} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Exploring the Potential of Electroencephalography Signal–Based Image Generation Using Diffusion Models: Integrative Framework Combining Mixed Methods and Multimodal Analysis.''}{ JMIR Medical Informatics (2025), https://doi.org/10.2196/72027} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Exploring the potential of QEEGNet for cross-task and cross-dataset electroencephalography encoding with quantum machine learning''}{ Journal of Signal Processing Systems 98, 5 (2026), https://doi.org/10.1007/s11265-025-01979-2 .} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Exploring the potential of QEEGNet for cross-task and cross-dataset electroencephalography encoding with quantum machine learning.''}{ Journal of Signal Processing Systems 98, 5 (2026), https://doi.org/10.1007/s11265-025-01979-2} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``QEEGNet: Quantum Machine Learning for Enhanced Electroencephalography Encoding''}{ IEEE International Workshop on Signal Processing Systems (SiPS) 2024, doi: 10.1109/SiPS62058.2024.00035, arXiv:2407.19214; poster at QTML 2024, Melbourne (non-archival).} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``QEEGNet: Quantum Machine Learning for Enhanced Electroencephalography Encoding.''}{ IEEE International Workshop on Signal Processing Systems (SiPS) 2024, https://doi.org/10.1109/SiPS62058.2024.00035; arXiv:2407.19214; poster at QTML 2024, Melbourne (non-archival).} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., Brat, G.A. ``Measuring Browser Webcam Gaze Honestly: A Capture-Clock Methodology and Open Reference Implementation''}{ 4th MICCAI Workshop on Data Engineering in Medical Imaging (DEMI 2026), Spotlight talk, arXiv:2608.11566.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., Brat, G.A. ``Measuring Browser Webcam Gaze Honestly: A Capture-Clock Methodology and Open Reference Implementation.''}{ 4th MICCAI Workshop on Data Engineering in Medical Imaging (DEMI 2026), Spotlight talk, arXiv:2608.11566.} \\ \vspace{1pt}
 
-    Li, C.T., \textbf{Chen, C.S., et al. ``Prediction of antidepressant responses to non-invasive brain stimulation using frontal electroencephalogram signals: Cross-dataset comparisons and validation''}{ Journal of Affective Disorders (2023), https://doi.org/10.1016/j.jad.2023.08.059 . [2nd author; model deployed at Taipei VGH PreDIC]} \\ \vspace{1pt}
+    Li, C.T., \textbf{Chen, C.S., et al. ``Prediction of antidepressant responses to non-invasive brain stimulation using frontal electroencephalogram signals: Cross-dataset comparisons and validation.''}{ Journal of Affective Disorders (2023), https://doi.org/10.1016/j.jad.2023.08.059 [2nd author; model deployed at Taipei VGH PreDIC]} \\ \vspace{1pt}
 
     }}
   \resumeSubHeadingListEnd
@@ -581,19 +603,19 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
   \resumeSubHeadingListStart
     \small{\item{
 
-    \textbf{Chen, C.S., Kuo, E.J. ``Quantum Adaptive Self-Attention for Quantum Transformer Models''}{ Quantum Science and Technology (2026), https://doi.org/10.1088/2058-9565/ae8b21 .} \\ \vspace{1pt}
+    \textbf{Chen, C.S., Kuo, E.J. ``Quantum Adaptive Self-Attention for Quantum Transformer Models.''}{ Quantum Science and Technology (2026), https://doi.org/10.1088/2058-9565/ae8b21} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics''}{ Physical Review A (2025), https://doi.org/10.1103/gsxk-45mk .} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics.''}{ Physical Review A (2025), https://doi.org/10.1103/gsxk-45mk} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures''}{ 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), doi: 10.1109/ICASSP55912.2026.11461991 .} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures.''}{ 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), https://doi.org/10.1109/ICASSP55912.2026.11461991} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Quantum Adaptive Self-Attention for Financial Rebalancing: An Empirical Study on Automated Market Makers in Decentralized Finance''}{ 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), doi: 10.1109/ICASSP55912.2026.11460972 .} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Quantum Adaptive Self-Attention for Financial Rebalancing: An Empirical Study on Automated Market Makers in Decentralized Finance.''}{ 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), https://doi.org/10.1109/ICASSP55912.2026.11460972} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Quantum Multimodal Contrastive Learning Framework''}{ 2025 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), doi: 10.1109/ICASSP49660.2025.10889504, arXiv:2408.13919 .} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Quantum Multimodal Contrastive Learning Framework.''}{ 2025 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), https://doi.org/10.1109/ICASSP49660.2025.10889504, arXiv:2408.13919.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Q-DPTS: Quantum Differentially Private Time Series Forecasting via Variational Quantum Circuits''}{ IEEE GLOBECOM Workshop 2025, arXiv:2508.05036.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Q-DPTS: Quantum Differentially Private Time Series Forecasting via Variational Quantum Circuits.''}{ IEEE GLOBECOM Workshop 2025, arXiv:2508.05036.} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., et al. ``Quantum Reinforcement Learning Trading Agent for Sector Rotation in the Taiwan Stock Market''}{ IEEE QCE QCRL Workshop 2025, arXiv:2506.20930.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Quantum Reinforcement Learning Trading Agent for Sector Rotation in the Taiwan Stock Market.''}{ IEEE QCE QCRL Workshop 2025, arXiv:2506.20930.} \\ \vspace{1pt}
 
     }}
   \resumeSubHeadingListEnd
@@ -602,19 +624,19 @@ Chi-Sheng (Michael) Chen builds machine learning for physiological time series a
   \resumeSubHeadingListStart
     \small{\item{
 
-    \textbf{Chen, C.S., et al. ``Improving fine-grained food classification using deep residual learning and selective state space models''}{ PLoS ONE (2025), https://doi.org/10.1371/journal.pone.0322695 .} \\ \vspace{1pt}
+    \textbf{Chen, C.S., et al. ``Improving fine-grained food classification using deep residual learning and selective state space models.''}{ PLoS ONE (2025), https://doi.org/10.1371/journal.pone.0322695} \\ \vspace{1pt}
 
-    \textbf{Chen, C.S., Liu, H.Y. ``Predicting Poets' Origins from Verse: A Computational Analysis of Regional Linguistic Fingerprints in the Complete Tang Poems''}{ Digital Humanities 2026 (DH2026), Alliance of Digital Humanities Organizations (ADHO), Short Paper.} \\ \vspace{1pt}
+    \textbf{Chen, C.S., Liu, H.Y. ``Predicting Poets' Origins from Verse: A Computational Analysis of Regional Linguistic Fingerprints in the Complete Tang Poems.''}{ Digital Humanities 2026 (DH2026), Alliance of Digital Humanities Organizations (ADHO), Short Paper.} \\ \vspace{1pt}
 
-    Lai, S.L., \textbf{Chen, C.S., et al. ``Intraoperative Detection of Surgical Gauze Using Deep Convolutional Neural Network''}{ Ann Biomed Eng 51, 352–362 (2023), https://doi.org/10.1007/s10439-022-03033-9 . [2nd author]} \\ \vspace{1pt}
+    Lai, S.L., \textbf{Chen, C.S., et al. ``Intraoperative Detection of Surgical Gauze Using Deep Convolutional Neural Network.''}{ Annals of Biomedical Engineering 51, 352–362 (2023), https://doi.org/10.1007/s10439-022-03033-9 [2nd author]} \\ \vspace{1pt}
 
-    Lai, S.L., Chou, Y.C., \textbf{Chen, C.S., et al. ``Detection and tracking of a gauze sponge in minimally invasive surgery using a YOLO and R-CNN based model''}{ Medical \& Biological Engineering \& Computing (2025), https://doi.org/10.1007/s11517-025-03471-2 . [3rd author]} \\ \vspace{1pt}
+    Lai, S.L., Chou, Y.C., \textbf{Chen, C.S., et al. ``Detection and tracking of a gauze sponge in minimally invasive surgery using a YOLO and R-CNN based model.''}{ Medical \& Biological Engineering \& Computing (2025), https://doi.org/10.1007/s11517-025-03471-2 [3rd author]} \\ \vspace{1pt}
 
-    Liu, H.Y., \textbf{Chen, C.S.} ``Gendered Language in Tang Poetry: A Sociolinguistic and Digital Humanities Analysis Based on the Quan Tang Shi.'' {16th International Conference of Digital Archives and Digital Humanities (DADH 2025).} \\ \vspace{1pt}
+    Liu, H.Y., \textbf{Chen, C.S. ``Gendered Language in Tang Poetry: A Sociolinguistic and Digital Humanities Analysis Based on the Quan Tang Shi.''}{ 16th International Conference of Digital Archives and Digital Humanities (DADH 2025). [2nd author]} \\ \vspace{1pt}
 
-    Takegami D., et al. \textbf{``Direct imaging of valence orbitals using hard x-ray photoelectron spectroscopy''} {Phys. Rev. Res. 4, 033108 (2022), https://doi.org/10.1103/PhysRevResearch.4.033108 .} \\ \vspace{1pt}
+    Takegami, D., et al. \textbf{``Direct imaging of valence orbitals using hard x-ray photoelectron spectroscopy.''}{ Physical Review Research 4, 033108 (2022), https://doi.org/10.1103/PhysRevResearch.4.033108 [9th of 15 authors]} \\ \vspace{1pt}
 
-    Falke J., et al. \textbf{``Electronic structure of the metallic oxide ReO\textsubscript{3}''} {Phys. Rev. B 103, 115125 (2021), https://doi.org/10.1103/PhysRevB.103.115125 .}
+    Falke, J., et al. \textbf{``Electronic structure of the metallic oxide ReO\textsubscript{3}.''}{ Physical Review B 103, 115125 (2021), https://doi.org/10.1103/PhysRevB.103.115125 [6th of 11 authors]}
 
     Plus 18 further preprints across quantum machine learning, time-series forecasting and medical imaging (full list: \href{https://scholar.google.com.tw/citations?user=5XHD7nkAAAAJ}{Google Scholar}).
     }}

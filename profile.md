@@ -171,11 +171,10 @@ IET Quantum Communication
       {Master of Science in Computer Science and Bioinformatics   
        }{Sep 2019 \textbf{--} Jun 2021}
       
-      \emph{Advisor: Prof. Dr. Cheng-Ta Li, MD \& Prof. Chung-Ping Chen}
+      \emph{Advisor: Prof. Cheng-Ta Li, MD \& Prof. Chung-Ping Chen}
         \resumeItemListStart
             \resumeItem{Machine learning application on non-stationary time series data.}
             % \resumeItem{Master Thesis: "EEG Analysis for Prediction of Antidepressant Responses of Transcranial Magnetic Stimulation in Major Depressive Disorder Based on Attentional Convolution Time Series Prototypical Neural Network Model and Classical/Quantum Machine Learning Approaches." Advisor: Prof. Cheng-Ta Li \& Prof. Chung-Ping Chen}
-            \resumeItem{The research EEG model for TMS pattern personalized prediction is currently being applied to real outpatient patients in the Precision Depression Intervention Center (PreDIC), Taipei Veterans General Hospital.}
             % \resumeItem{\textbf{Certificate of the 20th National Innovation Award, clinical research category.}}
         \resumeItemListEnd
       
@@ -201,7 +200,7 @@ IET Quantum Communication
       {Harvard Medical School \& Beth Israel Deaconess Medical Center}{Boston, MA, USA}
       % {Harvard Medical School}{MA, USA}
       % {Research Fellow}{Nov 2024 \textbf{--} Now}
-      {Research Affiliate, Advisor: Prof. Dr. Gabriel Brat}{Nov 2024 \textbf{--} Now}
+      {Research Affiliate, Advisor: Dr. Gabriel Brat}{Nov 2024 \textbf{--} Now}
         \resumeItemListStart
             \resumeItem{On site in Boston, Nov 2024 \textbf{--} Jul 2026; collaborating remotely from Taiwan since Aug 2026.}
             \resumeItem{Building a real-time EMS trauma-triage pipeline (ASR -> LLM-agent event extraction -> structured prediction) on an EMS database of 4M+ patient records, using multimodal AI.}
@@ -212,8 +211,8 @@ IET Quantum Communication
       {Brain Research Center, National Tsing Hua University}{Hsinchu, Taiwan}
       {Research Assistant, Advisors: Prof. Ann-Shyn Chiang \& Prof. Yen-Jen Lin}{Aug 2026 \textbf{--} Now}
         \resumeItemListStart
-            \resumeItem{Building NeuronLit, an LLM pipeline linking the Drosophila literature to the connectome (FlyWire, MaleCNS, hemibrain) to propose source-traced circuit hypotheses, with a self-audit of its own failure modes.}
-            \resumeItem{Designing FlyBench, a benchmark of which fly behaviours a connectome-constrained whole-CNS model reproduces from wiring alone (8 assays, thresholds fixed before each run, shuffled-connectome controls).}
+            \resumeItem{Building NeuronLit, a language-model system that reads the fly literature alongside the fly brain's wiring diagram (connectome) to propose circuit hypotheses, each claim linked to its source, and measures where they fail.}
+            \resumeItem{Designing FlyBench, a test suite asking whether a simulated fly brain built only from its wiring diagram reproduces 8 well-known fly behaviours, with pass criteria fixed before each run and randomly rewired brains as controls.}
         \resumeItemListEnd
 
     \resumeSubheading
@@ -272,13 +271,13 @@ IET Quantum Communication
       {Department of Surgery, National Taiwan University Hospital}{Taipei, Taiwan}
       {Research Assistant, Advisor: Dr. Shuo-Lun Lai }{Jul 2021 \textbf{--} Sep 2021}
         \resumeItemListStart
-            \resumeItem{Deep learning applications on surgery automation with YOLO-based model.}
-            \resumeItem{Developed a prototype for a surgical smoke evacuation system.}
+            \resumeItem{Built deep-learning detectors for surgical gauze: intraoperative detection (Annals of Biomedical Engineering, 2023) and YOLO/R-CNN tracking in minimally invasive surgery (Medical \& Biological Engineering \& Computing, 2025).}
+            \resumeItem{Developed a prototype surgical smoke evacuation system.}
         \resumeItemListEnd
         
     \resumeSubheading
       {Department of Psychiatry, Taipei Veterans General Hospital}{Taipei, Taiwan}
-      {Research Assistant, Advisor: Prof. Dr. Cheng-Ta Li }{Sep 2019 \textbf{--} Jun 2021}
+      {Research Assistant, Advisor: Prof. Cheng-Ta Li, MD}{Sep 2019 \textbf{--} Jun 2021}
         \resumeItemListStart
             % \resumeItem{Conducted brainwave data collection for a study involving patients diagnosed with major depressive disorder.}
             \resumeItem{Collaborated with researchers and clinicians to identify patterns and trends in brainwave activity related to major depressive disorder.}
