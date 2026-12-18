@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Agentic-AI and production projects and technical skills of Chi-Sheng (Michael) Chen.">
+  <meta name="description" content="Explore NeuroAtlas Lite for EEG and PalmPulse for camera-based pulse analysis, alongside Chi-Sheng (Michael) Chen’s AI and software projects.">
   <link rel="canonical" href="https://chishengchen.github.io/projects.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Projects &amp; Skills – Chi-Sheng (Michael) Chen</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261218">
 </head>
 <body>
 <div class="container">
@@ -25,6 +25,41 @@
     <a href="activities.html">Talks &amp; Service</a> <span class="sep">/</span>
     <a href="CV_ChiSheng_Chen.pdf?v=2026-12-13">CV</a>
   </nav>
+
+  <section aria-labelledby="biosignals">
+    <h2 id="biosignals">Interactive Biosignal Tools</h2>
+    <p class="section-intro">Both tools start with synthetic data and process your recordings in your browser. They are designed for research and teaching.</p>
+    <div class="signal-projects">
+      <article>
+        <h3>NeuroAtlas Lite</h3>
+        <figure>
+          <img src="neuroatlas-eeg.svg" width="320" height="66" alt="A synthetic EEG trace with about ten cycles in one second.">
+          <figcaption>EEG at electrode O1 &middot; 21–22 s</figcaption>
+        </figure>
+        <p>Open the guide and choose <strong>Alpha · O1</strong>. Rotate the 3D spectrum to find the peak near 10 Hz, then compare alpha power across the scalp.</p>
+        <p class="tool-caption">EDF, BDF or CSV recordings &middot; Traditional Chinese</p>
+        <div class="signal-actions">
+          <a class="btn-demo" href="https://chishengchen.github.io/neuroatlas-lite/" hreflang="zh-Hant" target="_blank" rel="noopener noreferrer">Open EEG viewer <span aria-hidden="true">↗</span></a>
+          <a href="https://chishengchen.github.io/neuroatlas-lite/#guide" hreflang="zh-Hant" target="_blank" rel="noopener noreferrer">Guide</a>
+          <a href="https://github.com/ChiShengChen/neuroatlas-lite" aria-label="NeuroAtlas Lite on GitHub">GitHub</a>
+        </div>
+      </article>
+      <article>
+        <h3>PalmPulse</h3>
+        <figure>
+          <img src="palmpulse-ppg.svg" width="320" height="66" alt="A synthetic pulse trace with five peaks in four seconds.">
+          <figcaption>Optical pulse (PPG) &middot; 0–4 s</figcaption>
+        </figure>
+        <p>Compare pulse waveforms from two regions of a video. On a phone, try <strong>Fingertip</strong> to see how the camera picks up small changes in skin color with each beat.</p>
+        <p class="tool-caption">Video or camera &middot; English and Traditional Chinese</p>
+        <div class="signal-actions">
+          <a class="btn-demo" href="https://chishengchen.github.io/PalmPulse/" target="_blank" rel="noopener noreferrer">Open PalmPulse <span aria-hidden="true">↗</span></a>
+          <a href="https://chishengchen.github.io/PalmPulse/#finger" target="_blank" rel="noopener noreferrer">Fingertip</a>
+          <a href="https://github.com/ChiShengChen/PalmPulse" aria-label="PalmPulse on GitHub">GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <h2 id="work">Selected Work</h2>
   <p class="section-intro">Shippable, agentic-AI deliverables — LLM/agent systems that run in production, rank in open competition, or ship as open-source libraries — plus contract and production engineering.</p>
@@ -355,7 +390,7 @@
 </script>
 
 <footer style="text-align: center; padding: 24px 0; margin-top: 40px; border-top: 1px solid #e0e0e0; color: #888; font-size: 14px;">
-  &copy; 2026 Chi-Sheng (Michael) Chen. Last updated: Nov 2026.
+  &copy; 2026 Chi-Sheng (Michael) Chen. Last updated: Dec 2026.
 </footer>
 
 </body>

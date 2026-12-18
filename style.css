@@ -67,18 +67,23 @@ hr {
 
 /* === About Section === */
 .about {
-  display: flex;
-  gap: 28px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 18px 28px;
+  align-items: start;
   margin-bottom: 10px;
 }
 
-.about-photo {
-  flex-shrink: 0;
+.about-text {
+  grid-area: 1 / 2 / 3 / 3;
+  overflow-wrap: anywhere;
 }
 
 .about-photo img {
+  display: block;
   width: 180px;
+  height: auto;
   border-radius: 4px;
 }
 
@@ -394,15 +399,18 @@ p img[alt="Stars"] {
 /* === Responsive === */
 @media (max-width: 600px) {
   .about {
-    flex-direction: column;
-    align-items: center;
-    text-align: left;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
     gap: 14px;
+  }
+
+  .about-text {
+    grid-area: auto;
   }
 
   .about-photo img {
     width: 150px;
-    display: block;
+    margin: 0 auto;
   }
 
   .entry-header,
@@ -745,4 +753,137 @@ body.lightbox-open .sticky-nav {
   color: #777;
   margin-top: 6px;
   text-align: right;
+}
+
+/* Biosignal tools. The traces are static excerpts from the two synthetic demos. */
+.tool-rail h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  font-size: 1.1em;
+}
+
+.tool-shortcuts,
+.signal-projects {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+}
+
+.signal-link,
+.signal-projects article {
+  padding: 10px 12px;
+  border: 1px solid #dfe3e7;
+  border-radius: 6px;
+  line-height: 1.45;
+  background: #fafbfc;
+}
+
+.signal-link {
+  display: block;
+  font-size: 0.95em;
+}
+
+.signal-link strong {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.signal-link img,
+.signal-projects img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+
+.signal-link:hover,
+.signal-link:focus-visible {
+  background: #f3f7ff;
+  border-color: #92aadd;
+  text-decoration: none;
+}
+
+.signal-link:hover strong {
+  text-decoration: underline;
+}
+
+.tool-caption,
+.signal-projects figcaption,
+.tool-details {
+  display: block;
+  font-size: 0.87em;
+}
+
+.tool-caption,
+.signal-projects figcaption {
+  color: #535c65;
+}
+
+.tool-details {
+  padding: 7px 0;
+}
+
+.signal-projects {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+
+.signal-projects article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  font-size: 0.95em;
+}
+
+.signal-projects h3 {
+  margin: 0;
+  color: #222;
+  font-size: 1.2em;
+}
+
+.signal-projects img {
+  margin: 0 auto 4px;
+  max-width: 360px;
+}
+
+.signal-projects figcaption {
+  text-align: center;
+}
+
+.signal-projects .tool-caption {
+  margin-top: auto;
+}
+
+.signal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.94em;
+}
+
+.signal-actions a {
+  padding: 8px 0;
+}
+
+.signal-actions .btn-demo {
+  font-size: 1em;
+  margin: 0;
+  padding: 7px 11px;
+  background: #1557b0;
+  border-color: #1557b0;
+}
+
+.signal-actions .btn-demo:hover {
+  background: #104587;
+}
+
+@media (max-width: 760px) {
+  #biosignals,
+  #tools {
+    scroll-margin-top: 100px;
+  }
 }
