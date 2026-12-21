@@ -18,7 +18,7 @@ Program Committee
 QNRL Workshop @ IEEE WCCI 2026
 Special track "Quantum AI for Healthcare" @ IEEE CBMS 2027
 
-Journal Reviewer (2025–present) — 50 journals
+Journal Reviewer (2025–present) — 52 journals
 Oxford University Press National Science Review (NSR)
 Oxford University Press Digital Scholarship in the Humanities (DSH)
 IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
@@ -51,6 +51,8 @@ Taylor & Francis Behaviour & Information Technology (BIT)
 Taylor & Francis IETE Journal of Research
 Springer International Journal of Machine Learning and Cybernetics
 Springer Cognitive Neurodynamics
+Springer Cognitive Computation
+Springer Multidimensional Systems and Signal Processing
 Springer Journal of Bionic Engineering
 IOP Biomedical Physics & Engineering Express
 IOP Engineering Research Express
