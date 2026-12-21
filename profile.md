@@ -18,7 +18,7 @@ Program Committee
 QNRL Workshop @ IEEE WCCI 2026
 Special track "Quantum AI for Healthcare" @ IEEE CBMS 2027
 
-Journal Reviewer (2025–present) — 49 journals
+Journal Reviewer (2025–present) — 50 journals
 Oxford University Press National Science Review (NSR)
 Oxford University Press Digital Scholarship in the Humanities (DSH)
 IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
@@ -64,6 +64,7 @@ Elsevier Neural Networks
 Elsevier Applied Soft Computing
 Elsevier Ain Shams Engineering Journal (ASEJ)
 Elsevier MethodsX
+Elsevier Computers in Biology and Medicine (CIBM)
 Emerald Applied Computing and Informatics (ACI)
 IOP Machine Learning: Science and Technology (MLST)
 Springer Journal of Imaging Informatics in Medicine (JIIM)
